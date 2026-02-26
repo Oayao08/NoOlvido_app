@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RecallAI | Smart Study Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-logo">R</div>
+          <div>
+            <h1>RecallAI</h1>
+            <p>Learning Intelligence</p>
+          </div>
+        </div>
+
+        <nav class="nav-menu" aria-label="Navegación principal">
+          <button class="nav-link active" data-view="dashboard">Dashboard</button>
+          <button class="nav-link" data-view="upload">Subir apuntes</button>
+          <button class="nav-link" data-view="quiz">Sesión de test</button>
+          <button class="nav-link" data-view="reviews">Repasos diarios</button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <p>
+            Próximo repaso:
+            <strong id="nextReviewBadge">Hoy 19:00</strong>
+          </p>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+          <div>
+            <h2>Panel del estudiante</h2>
+            <p>Gestiona tus temas y optimiza la curva del olvido.</p>
+          </div>
+          <div class="user-chip">M</div>
+        </header>
+
+        <section id="dashboard" class="view active">
+          <div class="kpi-grid">
+            <article class="card kpi">
+              <h3>Temas dominados</h3>
+              <p class="metric" id="masteredCount">0</p>
+              <span>+2 esta semana</span>
+            </article>
+            <article class="card kpi warning">
+              <h3>En riesgo de olvido</h3>
+              <p class="metric" id="riskCount">0</p>
+              <span>Requieren repaso prioritario</span>
+            </article>
+            <article class="card kpi accent">
+              <h3>Precisión media</h3>
+              <p class="metric" id="accuracyAvg">0%</p>
+              <span>Últimas 5 sesiones</span>
+            </article>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-header">
+                <h3>Estado de temas</h3>
+              </div>
+              <ul id="topicsList" class="topic-list"></ul>
+            </article>
+            <article class="card">
+              <div class="card-header">
+                <h3>Próximos repasos</h3>
+              </div>
+              <ul id="reviewsList" class="review-list"></ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="upload" class="view">
+          <article class="card">
+            <div class="card-header">
+              <h3>Subir apuntes (PDF o texto)</h3>
+              <p>Agrega nuevo material para generar preguntas automáticamente.</p>
+            </div>
+
+            <form id="uploadForm" class="form-grid">
+              <label>
+                Título del tema
+                <input type="text" id="topicTitle" placeholder="Ej: Fisiología celular" required />
+              </label>
+              <label>
+                Tipo de fuente
+                <select id="sourceType">
+                  <option value="pdf">PDF</option>
+                  <option value="text">Texto</option>
+                </select>
+              </label>
+              <label class="full-width">
+                Contenido o resumen
+                <textarea
+                  id="sourceContent"
+                  rows="6"
+                  placeholder="Pega aquí el texto extraído o un resumen del PDF..."
+                  required
+                ></textarea>
+              </label>
+              <button type="submit" class="btn-primary">Guardar y preparar preguntas</button>
+            </form>
+          </article>
+        </section>
+
+        <section id="quiz" class="view">
+          <article class="card">
+            <div class="card-header">
+              <h3>Sesión de test</h3>
+              <p>Responde preguntas para recalcular tu próximo repaso recomendado.</p>
+            </div>
+            <div id="quizContainer"></div>
+          </article>
+        </section>
+
+        <section id="reviews" class="view">
+          <article class="card">
+            <div class="card-header">
+              <h3>Repaso diario recomendado</h3>
+              <p>Priorizado por riesgo de olvido y rendimiento reciente.</p>
+            </div>
+            <div id="dailyPlan" class="daily-plan"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
